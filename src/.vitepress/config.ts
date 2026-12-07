@@ -3,7 +3,7 @@ import { showcases } from './theme/showcases'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
-  base: '/',
+  base: process.env.VTK_SITE_BASE || '/',
   title: "VTK",
   description: "The Visualization Toolkit (VTK) is open source software for manipulating and displaying scientific data. It comes with state-of-the-art tools for 3D rendering.",
   themeConfig: {
