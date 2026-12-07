@@ -7,6 +7,36 @@ const selected = ref(0)
 const featured = showcases.filter((item) => item.featured)
 const story = computed(() => featured[selected.value])
 const webgpu = '/whats-new/#web-rendering'
+const capabilities = [
+  {
+    title: 'Data model',
+    text: 'Work with images, polygonal surfaces, and structured or unstructured meshes in the same pipeline.',
+    image: 'data-model.webp',
+    alt: 'A curving grid of quads beside a mesh of irregular tetrahedra.',
+    link: '/features/data-model.html'
+  },
+  {
+    title: 'Rendering',
+    text: 'Render surfaces and volumes in 3D, from interactive exploration to publication figures.',
+    image: 'rendering.webp',
+    alt: 'A shaded volume rendering reveals structure inside a scan.',
+    link: '/features/rendering.html'
+  },
+  {
+    title: 'Filters',
+    text: 'Combine slicing, contouring, resampling, and other operations to reveal structure in your data.',
+    image: 'filters.webp',
+    alt: 'A branching orange isosurface with cyan contours on two cross-sections.',
+    link: '/features/filters.html'
+  },
+  {
+    title: 'Data I/O',
+    text: 'Read and write formats across imaging, simulation, and geospatial workflows.',
+    image: 'data-io.webp',
+    alt: 'Three imported datasets showing terrain elevation, gear geometry, and a DICOM image.',
+    link: '/features/io.html'
+  }
+]
 const backends = [
   { name: 'Metal', platform: 'macOS' },
   { name: 'Vulkan', platform: 'Linux' },
@@ -46,6 +76,23 @@ const advances = [
         </div>
       </div>
     </section>
+    <section class="atlas-wrap atlas-section atlas-capabilities" aria-labelledby="capabilities-heading">
+      <div class="section-heading">
+        <h2 id="capabilities-heading">What VTK does</h2>
+        <a :href="withBase('/features/')">All capabilities</a>
+      </div>
+      <div class="capability-grid">
+        <a v-for="item in capabilities" :key="item.link" :href="withBase(item.link)">
+          <img :src="withBase('/capabilities/' + item.image)" :alt="item.alt" width="840" height="480" loading="lazy">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
+        </a>
+      </div>
+      <div class="capability-links">
+        <a class="atlas-text-link" :href="withBase('/learn/')">Python, C++, and the web</a>
+        <a class="atlas-text-link" :href="withBase('/about/license.html')">BSD open-source license</a>
+      </div>
+    </section>
     <section class="atlas-wrap atlas-section">
       <div class="section-heading"><h2>What’s new in VTK</h2><a :href="withBase('/whats-new/')">All developments</a></div>
       <div class="webgpu-feature">
@@ -65,12 +112,6 @@ const advances = [
         <a v-for="item in advances" :key="item.link" :href="withBase('/whats-new/#' + item.link)">
           <h3>{{ item.title }}</h3><p>{{ item.text }}</p>
         </a>
-      </div>
-    </section>
-    <section class="atlas-band">
-      <div class="atlas-wrap project-strip">
-        <div><h2>Built on VTK</h2><p>ParaView uses VTK to explore simulations. 3D Slicer uses it to see inside the body. Both build on three decades of open-source visualization.</p></div>
-        <a class="atlas-text-link" :href="withBase('/ecosystem/')">Explore the ecosystem</a>
       </div>
     </section>
   </main>
