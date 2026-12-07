@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { showcases } from './theme/showcases'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -6,58 +7,26 @@ export default defineConfig({
   title: "VTK",
   description: "The Visualization Toolkit (VTK) is open source software for manipulating and displaying scientific data. It comes with state-of-the-art tools for 3D rendering.",
   themeConfig: {
-    // https://vitepress.dev/reference/default-theme-config
+    logo: { src: '/vtk-logo.png', alt: 'VTK home' },
+    siteTitle: false,
+    search: { provider: 'local' },
     nav: [
-      {
-        text: 'About',
-        items: [
-          { text: 'Overview', link: '/about/' },
-          { text: 'Features', link: '/features/' },
-          { text: 'Solutions', link: '/solutions/' },
-          { text: 'History', link: '/about/history' },
-          { text: 'License', link: '/about/license' },
-          { text: 'Citing VTK', link: '/about/citing' },
-          { text: 'Contributors', link: '/about/contributors' }
-        ]
-      },
-      {
-        text: 'Ecosystem',
-        items: [
-          { text: 'Overview', link: '/ecosystem/' },
-          { text: 'ParaView', link: '/ecosystem/paraview' },
-          { text: 'Trame', link: '/ecosystem/trame' },
-          { text: 'PyVista', link: '/ecosystem/pyvista' },
-          { text: 'vtk.js', link: '/ecosystem/vtk-js' },
-          { text: '3D Slicer', link: '/ecosystem/slicer' }
-        ]
-      },
-      {
-        text: 'Learn',
-        items: [
-          { text: 'Getting Started', link: '/getting-started/' },
-          { text: "User's Guide", link: '/guide/' },
-          { text: 'Examples', link: '/examples/' },
-          { text: 'API Reference', link: '/docs/api' },
-          { text: 'Data Formats', link: '/docs/formats' },
-          { text: 'Modules', link: '/docs/modules' },
-          { text: 'Building from Source', link: '/docs/building' },
-          { text: 'VTK Textbook', link: '/docs/textbook' }
-        ]
-      },
-      {
-        text: 'Community',
-        items: [
-          { text: 'Overview', link: '/community/' },
-          { text: 'Contributing', link: '/community/contributing' },
-          { text: 'Professional Services', link: '/community/services' },
-          { text: 'Events', link: '/community/events' },
-          { text: 'Gallery', link: '/gallery/' }
-        ]
-      },
-      { text: 'Download', link: '/download/' }
+      { text: 'Showcases', link: '/showcases/' },
+      { text: 'What’s new', link: '/whats-new/' },
+      { text: 'Learn', link: '/learn/' },
+      { text: 'Project', link: '/about/' },
+      { text: 'Get VTK', link: '/download/' }
     ],
-
     sidebar: {
+      '/showcases/': [
+        {
+          text: 'Showcases',
+          items: [
+            { text: 'All showcases', link: '/showcases/' },
+            ...showcases.map(({ title, link }) => ({ text: title, link }))
+          ]
+        }
+      ],
       '/about/': [
         {
           text: 'About VTK',
@@ -67,7 +36,9 @@ export default defineConfig({
             { text: 'License', link: '/about/license' },
             { text: 'Citing VTK', link: '/about/citing' },
             { text: 'Logo', link: '/about/logo' },
-            { text: 'Contributors', link: '/about/contributors' }
+            { text: 'Contributors', link: '/about/contributors' },
+            { text: 'Ecosystem', link: '/ecosystem/' },
+            { text: 'Community', link: '/community/' }
           ]
         }
       ],
@@ -172,7 +143,7 @@ export default defineConfig({
 
     socialLinks: [
       { icon: 'discourse', link: 'https://discourse.vtk.org' },
-      { icon: 'gitlab', link: 'https://gitlab.kitware.com/Kitware/vtk' },
+      { icon: 'gitlab', link: 'https://gitlab.kitware.com/vtk/vtk' },
       { icon: 'github', link: 'https://github.com/Kitware/vtk' }
     ]
   }

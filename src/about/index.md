@@ -6,6 +6,8 @@ The Visualization Toolkit (VTK) is an open-source, freely available software sys
 
 VTK is a powerful toolkit that provides developers with everything they need to build visualization applications. Whether you're working with medical imaging data, engineering simulations, geospatial information, or abstract datasets, VTK provides the building blocks to create compelling visual representations.
 
+[Browse VTK features](/features/) · [Explore applications by field](/solutions/)
+
 ## Key Capabilities
 
 - **Comprehensive data model** supporting structured and unstructured grids, polygonal data, images, and more
@@ -23,3 +25,7 @@ VTK is a powerful toolkit that provides developers with everything they need to 
 - [Citing VTK](/about/citing) — How to cite VTK in publications
 - [Logo](/about/logo) — Download VTK logos
 - [Contributors](/about/contributors) — The people and organizations behind VTK
+
+## The project today
+
+[Explore the ecosystem](/ecosystem/), [meet the community](/community/), or [follow recent developments](/whats-new/). To ask a question about your own project, visit [VTK Discourse](https://discourse.vtk.org/).
